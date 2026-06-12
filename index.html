@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto Arca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <span class="logo-icon">🐾</span>
+      <span class="logo-text">Projeto Arca</span>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" onclick="showToast('Você tem 2 vacinas pendentes!')">🔔</button>
+      <button class="icon-btn" onclick="openModal('modal-login')">👤</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Bem-vindo(a) ao Projeto Arca</p>
+      <h1>Cada vacina é cuidado,<br>cada adoção é um novo lar</h1>
+      <p class="hero-sub">Aqui no Projeto ARCA você pode agendar as vacinas dos seus pets e castração de forma simples, segura e rápida.</p>
+    </div>
+    <div class="hero-cards">
+      <button class="hero-card" onclick="switchTab('adote')">
+        <span>🐶</span>Ver Cachorros disponíveis
+      </button>
+      <button class="hero-card" onclick="switchTab('vacinacao')">
+        <span>💉</span>Carteira de vacinação do meu pet
+      </button>
+      <button class="hero-card" onclick="switchTab('clinicas')">
+        <span>📍</span>Veja as clínicas mais próximas de você
+      </button>
+    </div>
+  </section>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" onclick="switchTab('adote')" data-tab="adote">Adote seu pet</button>
+    <button class="tab-btn" onclick="switchTab('vacinacao')" data-tab="vacinacao">Vacinação</button>
+    <button class="tab-btn" onclick="switchTab('castracao')" data-tab="castracao">Castração</button>
+    <button class="tab-btn" onclick="switchTab('clinicas')" data-tab="clinicas">Clínicas Próximas</button>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- ADOTE -->
+    <section class="tab-panel active" id="tab-adote">
+      <div class="section-header">
+        <span class="section-icon">🏠</span>
+        <div>
+          <h2>Pets disponíveis para adoção</h2>
+          <p class="section-sub">Encontre seu novo melhor amigo</p>
+        </div>
+      </div>
+      <div class="pets-grid">
+        <div class="pet-card animate-scroll">
+          <div class="pet-img-wrap"><img src="dog1.jpeg" alt="Bob" /></div>
+          <div class="pet-info">
+            <h3>Bob</h3>
+            <p>Raça: SRD · Macho · 3 meses</p>
+            <div class="pet-badges">
+              <span class="badge badge-error">Não Vacinado</span>
+              <span class="badge badge-warning">Não castrado</span>
+            </div>
+            <button class="btn-primary btn-sm" onclick="showToast('Interesse em Bob registrado! 🐶')">Quero adotar</button>
+          </div>
+        </div>
+        <div class="pet-card animate-scroll">
+          <div class="pet-img-wrap"><img src="dog2.jpeg" alt="Nina" /></div>
+          <div class="pet-info">
+            <h3>Nina</h3>
+            <p>Raça: Chihuahua · Fêmea · 2 meses</p>
+            <div class="pet-badges">
+              <span class="badge badge-success">Vacinada</span>
+              <span class="badge badge-success">Castrada</span>
+            </div>
+            <button class="btn-primary btn-sm" onclick="showToast('Interesse em Nina registrado! 🐶')">Quero adotar</button>
+          </div>
+        </div>
+        <div class="pet-card animate-scroll">
+          <div class="pet-img-wrap"><img src="cat1.jpeg" alt="Mel" /></div>
+          <div class="pet-info">
+            <h3>Mel</h3>
+            <p>Raça: SRD · Fêmea · 2 meses</p>
+            <div class="pet-badges">
+              <span class="badge badge-warning">Vacinação em andamento</span>
+            </div>
+            <button class="btn-primary btn-sm" onclick="showToast('Interesse em Mel registrado! 🐱')">Quero adotar</button>
+          </div>
+        </div>
+        <div class="pet-card animate-scroll">
+          <div class="pet-img-wrap"><img src="dog3.jpeg" alt="Duque" /></div>
+          <div class="pet-info">
+            <h3>Duque</h3>
+            <p>Raça: Dachshund · Macho · 3 meses</p>
+            <div class="pet-badges">
+              <span class="badge badge-success">Vacinado</span>
+              <span class="badge badge-error">Não castrado</span>
+            </div>
+            <button class="btn-primary btn-sm" onclick="showToast('Interesse em Duque registrado! 🐶')">Quero adotar</button>
+          </div>
+        </div>
+        <div class="pet-card animate-scroll">
+          <div class="pet-img-wrap"><img src="dog4.jpeg" alt="Neve" /></div>
+          <div class="pet-info">
+            <h3>Neve</h3>
+            <p>Raça: Lulu da Pomerânia · Fêmea · 1 ano</p>
+            <div class="pet-badges">
+              <span class="badge badge-success">Vacinada</span>
+              <span class="badge badge-success">Castrada</span>
+            </div>
+            <button class="btn-primary btn-sm" onclick="showToast('Interesse em Neve registrado! 🐶')">Quero adotar</button>
+          </div>
+        </div>
+        <div class="pet-card animate-scroll">
+          <div class="pet-img-wrap"><img src="dog5.jpeg" alt="Zeus" /></div>
+          <div class="pet-info">
+            <h3>Zeus</h3>
+            <p>Raça: Pastor Alemão · Macho · 2 meses</p>
+            <div class="pet-badges">
+              <span class="badge badge-warning">Vacinação em andamento</span>
+            </div>
+            <button class="btn-primary btn-sm" onclick="showToast('Interesse em Zeus registrado! 🐶')">Quero adotar</button>
+          </div>
+        </div>
+        <div class="pet-card animate-scroll">
+          <div class="pet-img-wrap"><img src="dog6.jpeg" alt="Thor" /></div>
+          <div class="pet-info">
+            <h3>Thor</h3>
+            <p>Raça: Husky Siberiano · Macho · 5 anos</p>
+            <div class="pet-badges">
+              <span class="badge badge-success">Vacinado</span>
+              <span class="badge badge-error">Não castrado</span>
+            </div>
+            <button class="btn-primary btn-sm" onclick="showToast('Interesse em Thor registrado! 🐶')">Quero adotar</button>
+          </div>
+        </div>
+        <div class="pet-card animate-scroll">
+          <div class="pet-img-wrap"><img src="dog7.jpeg" alt="Coli" /></div>
+          <div class="pet-info">
+            <h3>Coli</h3>
+            <p>Raça: Shar-Pei · Macho · 2 meses</p>
+            <div class="pet-badges">
+              <span class="badge badge-success">Vacinado</span>
+              <span class="badge badge-success">Castrado</span>
+            </div>
+            <button class="btn-primary btn-sm" onclick="showToast('Interesse em Coli registrado! 🐶')">Quero adotar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VACINACAO -->
+    <section class="tab-panel" id="tab-vacinacao">
+      <div class="section-header">
+        <span class="section-icon">💉</span>
+        <div>
+          <h2>Carteira de Vacinação</h2>
+          <p class="section-sub">Thor · Husky Siberiano</p>
+        </div>
+      </div>
+      <div class="vaccine-card animate-scroll">
+        <div class="vaccine-progress-row">
+          <span>Vacinas tomadas</span>
+          <span class="vaccine-count">4 / 5</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+        <button class="btn-primary" style="margin-top:1rem" onclick="showToast('Abrindo agendamento de vacinas pendentes...')">Agendar Vacinas Pendentes</button>
+      </div>
+      <div class="vaccines-grid animate-scroll">
+        <div class="vaccine-item">
+          <div class="vaccine-name">Antirrábica</div>
+          <div class="vaccine-date">Aplicada em fev/2026</div>
+          <span class="badge badge-success">Em Dia</span>
+        </div>
+        <div class="vaccine-item">
+          <div class="vaccine-name">V8</div>
+          <div class="vaccine-date">Aplicada em Mai/2025</div>
+          <span class="badge badge-success">Em Dia</span>
+        </div>
+        <div class="vaccine-item">
+          <div class="vaccine-name">Gripe Canina</div>
+          <div class="vaccine-date">Vence em jun/2026</div>
+          <span class="badge badge-warning">Agendar</span>
+        </div>
+        <div class="vaccine-item">
+          <div class="vaccine-name">Giárdia</div>
+          <div class="vaccine-date">Vence em jul/2026</div>
+          <span class="badge badge-warning">Agendar</span>
+        </div>
+        <div class="vaccine-item">
+          <div class="vaccine-name">V10</div>
+          <div class="vaccine-date">Atrasada desde abril/2026</div>
+          <span class="badge badge-error">Atrasada</span>
+        </div>
+        <div class="vaccine-item">
+          <div class="vaccine-name">Leishmaniose</div>
+          <div class="vaccine-date">Vence em maio/2026</div>
+          <span class="badge badge-info">Agendado</span>
+        </div>
+      </div>
+      <div class="section-header" style="margin-top:2rem">
+        <span class="section-icon">🏥</span>
+        <div><h2>Clínicas parceiras para Vacinação</h2></div>
+      </div>
+      <div class="clinics-grid animate-scroll">
+        <div class="clinic-card">
+          <div><strong>Clínica SOS – Vacinação</strong><p>Não necessita de agendamento</p></div>
+          <button class="btn-outline btn-sm" onclick="showToast('Agendando na Clínica SOS...')">Agendar</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>CuidarPet Clínica</strong><p>Vagas abrem a partir do dia 01/07</p></div>
+          <button class="btn-outline btn-sm" onclick="showToast('Agendando na CuidarPet...')">Agendar</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>Espaço Pet Amigo Fiel</strong><p>Vagas abertas para quarta</p></div>
+          <button class="btn-outline btn-sm" onclick="showToast('Agendando no Espaço Pet...')">Agendar</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>Bicharada</strong><p>Sem vagas</p></div>
+          <button class="btn-outline btn-sm" disabled>Sem Vagas</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>Hospital Animal</strong><p>Vagas abertas até 30/07</p></div>
+          <button class="btn-outline btn-sm" onclick="showToast('Agendando no Hospital Animal...')">Agendar</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>Clínica Animal Prime</strong><p>Vagas abrem dia 08/08</p></div>
+          <button class="btn-outline btn-sm" onclick="showToast('Agendando na Animal Prime...')">Agendar</button>
+        </div>
+      </div>
+      <div class="section-header" style="margin-top:2.5rem">
+        <span class="section-icon">📋</span>
+        <div><h2>Agendamentos para Vacinação</h2></div>
+      </div>
+      <div class="agendamentos-grid animate-scroll">
+        <div class="agendamento-card">
+          <div class="ag-status">Confirmado</div>
+          <strong>Hospital Animal</strong>
+          <p>Data: 15/06</p><p>Pet: Rex</p>
+        </div>
+        <div class="agendamento-card">
+          <div class="ag-status">Confirmado</div>
+          <strong>CuidarPet Clínica</strong>
+          <p>Data: 03/07</p><p>Pet: Floquinho</p>
+        </div>
+        <div class="agendamento-card">
+          <div class="ag-status">Confirmado</div>
+          <strong>Clínica Animal Prime</strong>
+          <p>Data: 14/08</p><p>Pet: Loli</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASTRACAO -->
+    <section class="tab-panel" id="tab-castracao">
+      <div class="section-header">
+        <span class="section-icon">🏥</span>
+        <div>
+          <h2>Clínicas Parceiras</h2>
+          <p class="section-sub">Qual tipo de clínica parceira você procura?</p>
+        </div>
+      </div>
+      <div class="castracao-choice animate-scroll">
+        <button class="choice-btn active" onclick="filterChoice(this)">CASTRAÇÃO</button>
+        <button class="choice-btn" onclick="filterChoice(this)">VASINAÇÃO</button>
+      </div>
+      <div class="clinics-grid animate-scroll">
+        <div class="clinic-card">
+          <div><strong>Nova Vida Animal</strong><p>Vagas abertas</p></div>
+          <button class="btn-outline btn-sm" onclick="showToast('Agendando na Nova Vida Animal...')">Agendar</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>Coração Animal</strong><p>Vagas abrem a partir do dia 01/07</p></div>
+          <button class="btn-outline btn-sm" onclick="showToast('Agendando na Coração Animal...')">Agendar</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>VidaPet Clínica Veterinária</strong><p>Vagas abertas para quarta</p></div>
+          <button class="btn-outline btn-sm" onclick="showToast('Agendando na VidaPet...')">Agendar</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>PetVille Clínica</strong><p>Sem Vagas</p></div>
+          <button class="btn-outline btn-sm" disabled>Sem Vagas</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>Patinhas do Sul</strong><p>Sem Vagas</p></div>
+          <button class="btn-outline btn-sm" disabled>Sem Vagas</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>Patas & Cuidado</strong><p>Vagas abrem dia 08/08</p></div>
+          <button class="btn-outline btn-sm" onclick="showToast('Agendando na Patas & Cuidado...')">Agendar</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>VetPrime Animal</strong><p>Vagas abertas até 30/07</p></div>
+          <button class="btn-outline btn-sm" onclick="showToast('Agendando na VetPrime...')">Agendar</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>Bem-Estar Pet</strong><p>Vagas Abertas</p></div>
+          <button class="btn-outline btn-sm" onclick="showToast('Agendando no Bem-Estar Pet...')">Agendar</button>
+        </div>
+        <div class="clinic-card">
+          <div><strong>Doutor Patinhas</strong><p>Vagas segunda</p></div>
+          <button class="btn-outline btn-sm" onclick="showToast('Agendando no Doutor Patinhas...')">Agendar</button>
+        </div>
+      </div>
+      <div class="section-header" style="margin-top:2.5rem">
+        <span class="section-icon">📋</span>
+        <div><h2>Agendamentos para Castração</h2></div>
+      </div>
+      <div class="agendamentos-grid animate-scroll">
+        <div class="agendamento-card">
+          <div class="ag-status">Confirmado</div>
+          <strong>Nova Vida Animal</strong>
+          <p>Data: 12/08</p><p>Pet: Rex</p>
+        </div>
+        <div class="agendamento-card">
+          <div class="ag-status">Confirmado</div>
+          <strong>Coração Animal</strong>
+          <p>Data: 01/07</p><p>Pet: Floquinho</p>
+        </div>
+        <div class="agendamento-card">
+          <div class="ag-status">Confirmado</div>
+          <strong>VidaPet Clínica Veterinária</strong>
+          <p>Data: 18/08</p><p>Pet: Loli</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLINICAS -->
+    <section class="tab-panel" id="tab-clinicas">
+      <div class="section-header">
+        <span class="section-icon">📍</span>
+        <div>
+          <h2>Clínicas Próximas de Você</h2>
+          <p class="section-sub">Encontre atendimento perto de casa</p>
+        </div>
+      </div>
+      <div class="map-placeholder animate-scroll">
+        <div class="map-inner">
+          <span style="font-size:3rem">🗺️</span>
+          <p>Mapa das clínicas próximas</p>
+          <small>Ative sua localização para ver as clínicas mais próximas</small>
+          <button class="btn-primary" onclick="showToast('Ativando localização...')">Ativar localização</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL LOGIN -->
+  <div class="modal-overlay" id="modal-login" onclick="closeModalOutside(event,'modal-login')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-login')">✕</button>
+      <h2 class="modal-title">Entrar na conta</h2>
+      <div class="form-group">
+        <label>E-MAIL</label>
+        <input type="email" placeholder="Seu e-mail.com" class="input-field" />
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" placeholder="Sua senha" class="input-field" />
+      </div>
+      <button class="btn-primary btn-full" onclick="showToast('Login realizado com sucesso! ✅'); closeModal('modal-login')">Entrar</button>
+      <div class="modal-divider">Ou continue</div>
+      <button class="btn-outline btn-full" onclick="closeModal('modal-login'); openModal('modal-cadastro')">Não tem conta? Crie conta</button>
+    </div>
+  </div>
+
+  <!-- MODAL CADASTRO -->
+  <div class="modal-overlay" id="modal-cadastro" onclick="closeModalOutside(event,'modal-cadastro')">
+    <div class="modal modal-wide">
+      <button class="modal-close" onclick="closeModal('modal-cadastro')">✕</button>
+      <div class="modal-header-row">
+        <span class="modal-icon">✏️</span>
+        <h2 class="modal-title">Crie sua conta</h2>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" placeholder="Ex: João Nascimento" class="input-field" />
+        </div>
+        <div class="form-group">
+          <label>CPF (Apenas números)</label>
+          <input type="text" placeholder="Ex: 55566677788" class="input-field" />
+        </div>
+        <div class="form-group">
+          <label>Peso do pet</label>
+          <input type="text" placeholder="Ex: 30 KG" class="input-field" />
+        </div>
+        <div class="form-group">
+          <label>Telefone</label>
+          <input type="text" placeholder="Ex: (99)99999-9999" class="input-field" />
+        </div>
+        <div class="form-group">
+          <label>Endereço</label>
+          <input type="text" placeholder="Ex: Rua Veneza, nº 4" class="input-field" />
+        </div>
+        <div class="form-group">
+          <label>Raça do pet</label>
+          <input type="text" placeholder="Ex: Pastor Alemão" class="input-field" />
+        </div>
+        <div class="form-group">
+          <label>E-mail do tutor</label>
+          <input type="email" placeholder="Ex: joao@gmail.com" class="input-field" />
+        </div>
+        <div class="form-group">
+          <label>Nome do pet</label>
+          <input type="text" placeholder="Ex: Rex" class="input-field" />
+        </div>
+        <div class="form-group">
+          <label>Sexo do pet</label>
+          <select class="input-field">
+            <option value="">Selecione</option>
+            <option>Macho</option>
+            <option>Fêmea</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary btn-full" onclick="showToast('Conta criada com sucesso! ✅'); closeModal('modal-cadastro')">Criar conta</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
